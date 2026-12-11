@@ -141,6 +141,21 @@ select{min-height:44px;font-size:16px;padding:8px;border-radius:8px;border:1px s
 .db .how a{display:inline-block;margin-top:6px;font-weight:700;font-size:14px;color:var(--blue)}
 .db small{display:block;color:var(--mut);font-size:13px}
 .db .card p{color:var(--mut);font-size:14px;margin:6px 0 0}
+.cm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:14px;align-items:start}
+.cm .card>p{color:var(--mut);font-size:15px}
+.xp{list-style:none;padding:0;margin:8px 0 0}
+.xp li{padding:8px 0;border-top:1px solid var(--line)}
+.xp summary{cursor:pointer;color:var(--blue);text-decoration:underline;text-underline-offset:3px;list-style:none;font-weight:700}
+.xp summary::-webkit-details-marker{display:none}
+.xp details[open] summary{text-decoration:none;color:var(--ink)}
+.xp .how{margin:8px 0 2px;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:15px}
+:root[data-theme=dark] .xp summary,:root[data-theme=dark] .more a{color:#8fb5ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .xp summary,:root:not([data-theme=light]) .more a{color:#8fb5ff}}
+.src{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;padding:2px 8px;border-radius:99px}
+.src.w{background:color-mix(in srgb,var(--blue) 16%,transparent)}
+.src.g{background:color-mix(in srgb,var(--coral) 20%,transparent)}
+.more{margin-top:14px}
+.more a{color:var(--blue);font-weight:700}
 footer{color:var(--mut);font-size:14px}
 @media(max-width:900px){.court-grid,.two{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.flow{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:minmax(0,1fr)}.fig{aspect-ratio:auto;min-height:240px}.srow{grid-template-columns:minmax(0,1fr)}.mrow{grid-template-columns:minmax(0,1fr) 4.5em}.mrow .mbar{grid-column:1/-1;grid-row:2}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700;color:var(--mut)}.tl button{font-size:0}}
@@ -205,7 +220,7 @@ footer{color:var(--mut);font-size:14px}
 
  <div class="band sec"><div class="wrap">
   <h2 id="play-practice-play">Play, Practice, Play</h2>
-  <p class="lead">The lesson plan format. Start with real points, teach one thing, then let players use it in real points again.</p>
+  <p class="lead">The lesson plan format, from the <a href="#methodology">Canadian Coaching Methodology</a>. Start with real points, teach one thing, then let players use it in real points again.</p>
   <div class="flow">
    <div><strong>1 Meet and greet</strong>Safety, housekeeping, welcome, the plan, warm-up.</div>
    <div class="play"><strong>2 First play</strong>Watch only. No feedback on teaching points. Find what to teach.</div>
@@ -220,29 +235,29 @@ footer{color:var(--mut);font-size:14px}
   </div>
  </div></div>
 
- <div class="band sec"><div class="wrap two">
-  <div>
-   <h2>Canadian Coaching Methodology</h2>
-   <p>Tactics-first and learner-centred. Ask "What do they need to learn?", not "What will I teach?"</p>
-   <div class="grid3">
-    <div class="card"><h3>Skills for learning</h3>Three Learning Laws, pickleball as an open skill, a game-based approach, an integrated approach.</div>
-    <div class="card"><h3>Environment for learning</h3>A caring coach; positive, organized, systematic; repetition; explicit and implicit feedback.</div>
-    <div class="card"><h3>Tools for learning</h3>Cooperative coaching style, varied feedback, the three learning modes, clear goal setting.</div>
-    <div class="card"><h3>Stages of learning</h3>Learn → Develop → Consolidate → Improve/Maintain → Integrate.</div>
-   </div>
+ <div class="band sec"><div class="wrap">
+  <h2 id="methodology">Canadian Coaching Methodology</h2>
+  <p class="lead">Select any underlined item to read more. <span class="src w">Course workbook</span> means the point comes from your Tennis Canada materials. <span class="src g">Coaching background</span> adds general coaching explanation the workbook doesn't spell out, so check it with your Course Facilitator.</p>
+  <div class="two" style="gap:14px;margin-bottom:14px">
+   <div class="card"><h3>Tactics-first</h3><p>Start from the game: the situation and the decision (why and when to play a shot), then teach the technique that solves it. Players learn "keep the third shot low so they can't attack" before the stroke details.</p><span class="src w">Course workbook</span> <span class="src g">Coaching background</span></div>
+   <div class="card"><h3>Learner-centred</h3><p>Ask "What do they need to learn?", not "What will I teach?" Watch them play first, pick the one thing that will help most, and adjust activities to the players in front of you.</p><span class="src w">Course workbook</span></div>
   </div>
-  <div>
-   <h2 id="core-tactics">The four core tactics</h2>
-   <p>They explain why a player picks a shot and how points are built and won.</p>
-   <div class="scroll"><table class="stack">
-    <thead><tr><th>Tactic</th><th>Lesson that teaches it</th></tr></thead>
-    <tbody>
-     <tr><td data-l="Tactic"><b>Consistency</b></td><td data-l="Lesson">Learn to Rally; Servers vs Returners</td></tr>
-     <tr><td data-l="Tactic"><b>Applying pressure</b></td><td data-l="Lesson">Two Friendlies and Play: why come to the net</td></tr>
-     <tr><td data-l="Tactic"><b>Handling pressure</b> (relieving, neutralizing)</td><td data-l="Lesson">Return Deep</td></tr>
-     <tr><td data-l="Tactic"><b>Neutralize</b></td><td data-l="Lesson">Third Shot Low: neutralize the opponent's ability to attack</td></tr>
-    </tbody></table></div>
-  </div>
+  <p>The method rests on four Principles of On-Court Learning. In Level 1 they are delivered through the Quality Standards and the Play, Practice, Play format.</p>
+  <div class="cm"><div class="card"><h3>Skills for learning</h3><p>How players actually pick up pickleball skills.</p><ul class="xp"><li><details><summary>Three Learning Laws</summary><div class="how">Often taught as the laws of <b>readiness</b> (players learn best when ready and motivated), <b>exercise</b> (repetition strengthens learning) and <b>effect</b> (success and enjoyment make players want to repeat it). Ask your Course Facilitator which version the course uses.<br><b>In your lessons:</b> a warm welcome builds readiness, lots of repetitions, and activities set at about 75% success.<br><span class="src g">Coaching background</span></div></details></li><li><details><summary>Pickleball is an open skill</summary><div class="how">An open skill is performed in a changing, unpredictable setting. Every ball arrives with a different speed, height, spin and position, so players must read the situation and decide, not just repeat a fixed movement.<br><b>In your lessons:</b> use live rallies and decisions, not only predictable feeds.<br><span class="src g">Coaching background</span></div></details></li><li><details><summary>Game-based approach</summary><div class="how">Players learn through playing, experiencing situations and making decisions, rather than standing in lines or listening to long technical explanations.<br><b>In your lessons:</b> Two Friendlies and Play, Servers vs Returners.<br><span class="src w">Course workbook</span></div></details></li><li><details><summary>Integrated approach</summary><div class="how">Develop the tactical, technical, physical and mental sides together in the same activity, instead of teaching each separately.<br><b>In your lessons:</b> Servers vs Returners combines the serve and return strokes, moving to the Non-Volley Line, and the rules.<br><span class="src g">Coaching background</span></div></details></li></ul></div><div class="card"><h3>Environment for learning</h3><p>The setting that makes learning happen.</p><ul class="xp"><li><details><summary>A caring coach</summary><div class="how">A professional, punctual, organized instructor who communicates well and builds relationships with players. It is the key to the whole environment.<br><span class="src w">Course workbook</span></div></details></li><li><details><summary>Positive, organized and systematic</summary><div class="how">Plan the beginning, middle and end of the session; set up courts and balls before players arrive; use routines so players know what comes next; keep the tone encouraging.<br><span class="src w">Course workbook</span> <span class="src g">Coaching background</span></div></details></li><li><details><summary>Repetition</summary><div class="how">Many quality repetitions of the target skill. The post-webinar package asks for a high volume of targeted skill repetitions.<br><b>In your lessons:</b> one ball per pair, switching quickly.<br><span class="src w">Course workbook</span></div></details></li><li><details><summary>Explicit and implicit feedback</summary><div class="how"><b>Explicit:</b> you tell or show the player what to change ("palm to the sky"). <b>Implicit:</b> the player learns from the result itself, for example the return lands past the cones or it doesn't, or from a question that helps them work it out.<br><span class="src g">Coaching background</span></div></details></li></ul></div><div class="card"><h3>Tools for learning</h3><p>What the coach uses to stay learner-centred.</p><ul class="xp"><li><details><summary>Cooperative coaching style</summary><div class="how">Coach and players share responsibility: ask questions, let players make decisions and involve them in goals, rather than only giving commands.<br><b>In your lessons:</b> after a few points, ask "How were you trying to cause trouble?"<br><span class="src g">Coaching background</span></div></details></li><li><details><summary>A variety of feedback methods</summary><div class="how">Mix demonstrations, short cues, questions and visible results. Keep feedback positive, specific and on the one target skill.<br><span class="src g">Coaching background</span></div></details></li><li><details><summary>The three learning modes</summary><div class="how">Usually <b>seeing</b> (a demonstration), <b>hearing</b> (a short verbal cue) and <b>feeling</b> (trying it). Use all three for each teaching point.<br><b>In your lessons:</b> shaking hands with the paddle lets players feel the continental grip.<br><span class="src g">Coaching background</span></div></details></li><li><details><summary>Clear goal setting</summary><div class="how">Give each activity a clear goal players can measure and link it to their game. This also covers the deal-breaker "included a way to measure success".<br><b>In your lessons:</b> returns beyond the cones; first team to seven.<br><span class="src g">Coaching background</span></div></details></li></ul></div><div class="card"><h3>Stages of learning</h3><p>Where a player is with a skill, so you can pitch the activity.</p><ul class="xp"><li><details><summary>1 Learn</summary><div class="how">First introduction: the player is working out what to do, with many errors. Keep it simple, slow and cooperative.<br><b>In your lessons:</b> self-rallies.<br><span class="src g">Coaching background</span></div></details></li><li><details><summary>2 Develop</summary><div class="how">The player can do it in controlled, predictable conditions. Build consistency with lots of repetitions.<br><b>In your lessons:</b> 3-2-1 Blast-Off.<br><span class="src g">Coaching background</span></div></details></li><li><details><summary>3 Consolidate</summary><div class="how">The player does it reliably with more variety and some pressure.<br><b>In your lessons:</b> Serve and Deep Return with a target.<br><span class="src g">Coaching background</span></div></details></li><li><details><summary>4 Improve / maintain</summary><div class="how">The player refines the skill and keeps it under game-like pressure.<br><span class="src g">Coaching background</span></div></details></li><li><details><summary>5 Integrate</summary><div class="how">The player chooses and uses the skill automatically at the right moment in real points.<br><b>In your lessons:</b> the second play and real points.<br><span class="src g">Coaching background</span></div></details></li></ul></div></div>
+  <p class="more"><b>Read more:</b> <a href="https://coach.ca/new-coaching/about-nccp" target="_blank" rel="noopener">About the National Coaching Certification Program (coach.ca)</a> · <a href="https://www.tenniscanada.com/coach" target="_blank" rel="noopener">Tennis Canada coaching</a> · <a href="https://thelocker.coach.ca/" target="_blank" rel="noopener">The Locker (NCCP eLearning)</a></p>
+ </div></div>
+
+ <div class="band sec"><div class="wrap">
+  <h2 id="core-tactics">The four core tactics</h2>
+  <p>They explain why a player picks a shot and how points are built and won.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Tactic</th><th>Lesson that teaches it</th></tr></thead>
+   <tbody>
+    <tr><td data-l="Tactic"><b>Consistency</b></td><td data-l="Lesson">Learn to Rally; Servers vs Returners</td></tr>
+    <tr><td data-l="Tactic"><b>Applying pressure</b></td><td data-l="Lesson">Two Friendlies and Play: why come to the net</td></tr>
+    <tr><td data-l="Tactic"><b>Handling pressure</b> (relieving, neutralizing)</td><td data-l="Lesson">Return Deep</td></tr>
+    <tr><td data-l="Tactic"><b>Neutralize</b></td><td data-l="Lesson">Third Shot Low: neutralize the opponent's ability to attack</td></tr>
+   </tbody></table></div>
  </div></div>
 
  <div class="band sec"><div class="wrap two">
