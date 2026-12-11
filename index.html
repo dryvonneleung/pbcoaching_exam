@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pickleball Instructor 1 prep</title>
+<meta name="claude:search" content="A study app for the Pickleball Instructor 1 certification. Explore an interactive top-down court that diagrams each beginner lesson drill, the five Quality Standards, the 2-hour sample lesson timeline, the evaluation deal-breakers, safety and wheelchair rule adaptations, then practise with a scored quiz and a self-check against the teaching evaluation rubric. Content adapted from Tennis Canada course materials, cited on the page. Court-blue and ball-yellow design, like a coach's clipboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool: clear, encouraging, exact to the course documents
+   IDEA a coach's clipboard on a pickleball court: drills drawn on the court, rubric on the clipboard
+   PICTURE a large top-down court diagram that redraws each lesson's set-up, players and ball paths
+   COLOUR court blue field, surround green only on the court picture, ball yellow accent, coral for pressure
+   TYPE Archivo 800 display + Atkinson Hyperlegible text
+   LAYOUT blue band with title + tabs; court full width under it with lesson picker; phone stacks picker, court, notes */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1529);--ink:light-dark(#0f1b33,#eaf0ff);--mut:light-dark(#53607a,#a6b3cf);--line:light-dark(#dbe2ef,#22314f);--panel:light-dark(#f3f6fc,#111e38);--blue:#2457b8;--blue2:#1b4592;--kit:#3b6fd0;--grass:#2f8a5f;--ball:#d8f03a;--coral:#ff6b4a;--ok:light-dark(#11804a,#5fd69a);--bad:light-dark(#c2361b,#ff8a70)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,5vw,48px);font-weight:800;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:10px;text-wrap:balance}
+h3{font-size:19px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 10px}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--blue);color:#fff;padding-bottom:0}
+header p{color:#dbe6ff;max-width:62ch;margin-top:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.tabs a{font:700 16px Archivo,sans-serif;text-decoration:none;color:#fff;padding:12px 18px;border-radius:10px 10px 0 0;min-height:44px}
+.tabs a[aria-current]{background:var(--bg);color:var(--ink)}
+.tabs a:not([aria-current]):hover{background:var(--blue2)}
+.view[hidden]{display:none}
+.sec{border-top:1px solid var(--line)}
+.lead{color:var(--mut);max-width:70ch}
+button,select{font:inherit;color:inherit}
+.btn{min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:700}
+.btn:hover{border-color:var(--blue)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--panel);border:1px solid var(--line)}
+.court-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:24px;align-items:start}
+.fig{position:relative;aspect-ratio:46/24;min-height:220px;border-radius:14px;overflow:hidden;background:var(--grass)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font:700 14px Archivo,sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mut);margin-top:10px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.notes{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.notes ol{padding-left:20px;margin:8px 0}
+.notes li{margin-bottom:6px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.vid{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.vid a{font-size:14px;font-weight:700;text-decoration:none;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+.vid a:hover{border-color:var(--blue)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.um{max-width:520px;width:100%;display:block;margin:0 auto}
+.um path{cursor:pointer;transition:opacity .15s}
+.um path:hover{opacity:.85}
+.qs{display:grid;gap:8px}
+.qs button{display:flex;gap:10px;align-items:center;text-align:left;min-height:48px;padding:10px 14px;border-radius:10px;border:2px solid transparent;background:var(--panel);cursor:pointer;font-weight:700}
+.qs button[aria-pressed=true]{border-color:var(--ink)}
+.qs i{width:16px;height:16px;border-radius:50%;flex:none}
+.detail{margin-top:14px}
+.dia{color:var(--coral);font-weight:700}
+.tl{display:flex;height:64px;border-radius:12px;overflow:hidden;margin:14px 0 6px}
+.tl button{border:0;border-right:2px solid var(--bg);cursor:pointer;padding:0;font:700 13px Archivo,sans-serif;color:#0f1b33;overflow:hidden;white-space:nowrap}
+.tl button:hover,.tl button[aria-pressed=true]{filter:brightness(1.12);outline:3px solid var(--ink);outline-offset:-3px}
+.tlkey{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--mut)}
+.tlkey b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}
+.flow div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:15px}
+.flow strong{display:block;font-family:Archivo,sans-serif;font-size:17px}
+.flow .play{background:var(--blue);color:#fff;border-color:var(--blue)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}
+th{font-family:Archivo,sans-serif;font-size:15px}
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:s}
+.path div{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:15px}
+.path div:last-child{background:var(--ball);color:#0f1b33;border-color:var(--ball)}
+.path ul{margin:6px 0 0;padding-left:18px}
+.quizbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.qcard{max-width:820px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,34px);position:relative}
+.qcard .ballmark{position:absolute;right:18px;top:18px;width:40px;height:40px}
+.qtext{font:700 clamp(20px,2.6vw,26px)/1.25 Archivo,sans-serif;margin:10px 48px 18px 0;text-wrap:pretty}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;min-height:52px;padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-size:17px}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.opt:disabled{cursor:default}
+.why{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.why small{display:block;color:var(--mut);margin-top:6px}
+.res{font:800 18px Archivo,sans-serif}
+.res.ok{color:var(--ok)}
+.res.no{color:var(--bad)}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15em);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+select{min-height:44px;font-size:16px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);width:100%}
+.srow.right select{border:2px solid var(--ok)}
+.srow.wrong select{border:2px solid var(--bad)}
+.pool,.picked{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:8px;border-radius:12px;border:1px dashed var(--line)}
+.pool button,.picked button{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700}
+.picked button::before{content:attr(data-n) ". ";color:var(--mut)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.mast{display:grid;gap:8px;margin-top:20px}
+.mrow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px}
+.mbar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.mbar span{display:block;height:100%;background:var(--blue)}
+.mrow em{font-style:normal;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.score{font:800 clamp(44px,8vw,72px) Archivo,sans-serif;line-height:1}
+.ev{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr))}
+.ev label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ev input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--blue)}
+.ev h4{font:700 14px Archivo,sans-serif;color:var(--mut);margin:14px 0 2px}
+.verdict{font:800 15px Archivo,sans-serif;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.verdict.met{background:var(--ok);color:var(--bg)}
+.verdict.inc{background:var(--panel);border:1px solid var(--line)}
+.evh{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.db{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:14px}
+.db .card h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.db .n{font:800 32px Archivo,sans-serif;color:var(--coral);line-height:1}
+.db ul{list-style:none;padding:0;margin:8px 0 0}
+.db li{padding:7px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;column-gap:8px}
+.db li small{flex-basis:100%;padding-left:1.25em}
+.db li::before{content:"♦";color:var(--coral);font-weight:700}
+.db details{flex:1}
+.db summary{cursor:pointer;color:var(--blue);text-decoration:underline;text-underline-offset:3px;list-style:none}
+:root[data-theme=dark] .db summary{color:#8fb5ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .db summary{color:#8fb5ff}}
+.db summary::-webkit-details-marker{display:none}
+.db details[open] summary{text-decoration:none;font-weight:700;color:var(--ink)}
+.db .how{margin:8px 0 4px;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:15px}
+.db .how a{display:inline-block;margin-top:6px;font-weight:700;font-size:14px;color:var(--blue)}
+.db small{display:block;color:var(--mut);font-size:13px}
+.db .card p{color:var(--mut);font-size:14px;margin:6px 0 0}
+footer{color:var(--mut);font-size:14px}
+@media(max-width:900px){.court-grid,.two{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.flow{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:minmax(0,1fr)}.fig{aspect-ratio:auto;min-height:240px}.srow{grid-template-columns:minmax(0,1fr)}.mrow{grid-template-columns:minmax(0,1fr) 4.5em}.mrow .mbar{grid-column:1/-1;grid-row:2}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700;color:var(--mut)}.tl button{font-size:0}}
+@media(prefers-reduced-motion:no-preference){.ballpath{animation:dash 1.6s linear infinite}}
+@keyframes dash{to{stroke-dashoffset:-20}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>Pickleball Instructor 1 prep</h1>
+  <p>Study the course material on the court, then test yourself. Content is adapted from the Pickleball Instructor 1 course materials, © Tennis Canada (2026).</p>
+  <nav class="tabs" aria-label="Sections">
+   <a href="#study" data-v="study">Study</a>
+   <a href="#quiz" data-v="quiz">Quiz</a>
+   <a href="#self-check" data-v="self-check">Evaluation self-check</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<!-- ============ STUDY ============ -->
+<section class="view" id="v-study">
+ <div class="band"><div class="wrap">
+  <h2 id="on-court">The five beginner lessons, on court</h2>
+  <p class="lead">Pick a lesson to see the set-up, who stands where and where the ball goes. These are the lessons you deliver in person, and together they make the 2-hour sample lesson.</p>
+  <div class="chips" id="lessonChips" role="group" aria-label="Lesson"></div>
+  <div class="court-grid" style="margin-top:16px">
+   <div>
+    <div class="fig" id="courtFig"><svg id="court" role="img" aria-label="Top-down pickleball court diagram"></svg></div>
+    <div class="legend"><span><i style="background:var(--ball)"></i>Serve / feed</span><span><i style="background:#fff;outline:1px solid var(--line)"></i>Return / rally</span><span><i style="background:var(--coral)"></i>Key shot</span><span><i style="background:repeating-linear-gradient(90deg,var(--ink) 0 5px,transparent 5px 9px)"></i>Player moves</span></div>
+   </div>
+   <aside class="notes" id="lessonNotes" aria-live="polite"></aside>
+  </div>
+ </div></div>
+
+ <div class="band sec"><div class="wrap">
+  <h2>The 2-hour sample lesson, minute by minute</h2>
+  <p class="lead">Each block is sized by its minutes. Select one to read how to run it. The activities total 112 minutes, which leaves a little slack inside two hours.</p>
+  <div class="tl" id="tl"></div>
+  <div class="tlkey" id="tlkey"></div>
+  <div class="card" id="tlDetail" style="margin-top:14px" aria-live="polite"></div>
+ </div></div>
+
+ <div class="band sec"><div class="wrap two">
+  <div>
+   <h2 id="funbrella">The FUNbrella: five Quality Standards</h2>
+   <p class="lead">They make sure the four Principles of On-Court Coaching show up in every session. They are not optional and not a matter of style. Select a panel to see what the evaluator looks for.</p>
+   <svg class="um" id="umb" viewBox="0 0 520 330" role="img" aria-label="Umbrella with five coloured panels, one per Quality Standard"></svg>
+  </div>
+  <div>
+   <div class="qs" id="qsList" role="group" aria-label="Quality Standards"></div>
+   <div class="detail card" id="qsDetail" aria-live="polite"></div>
+  </div>
+ </div></div>
+
+ <div class="band sec" id="deal-breakers"><div class="wrap">
+  <h2>The ♦ deal-breakers</h2>
+  <p class="lead">Select any item to see how to show it. These are the evidence items marked ♦ in the evaluation guide. The evaluator must see every one of them for you to meet standard. Missing even one gives an Incomplete for that evaluation. For Professionalism it can mean a Repeat once you've had a warning. Other evidence is important, but it isn't required.</p>
+  <div class="db" id="dbList"></div>
+ </div></div>
+
+ <div class="band sec"><div class="wrap">
+  <h2 id="play-practice-play">Play, Practice, Play</h2>
+  <p class="lead">The lesson plan format. Start with real points, teach one thing, then let players use it in real points again.</p>
+  <div class="flow">
+   <div><strong>1 Meet and greet</strong>Safety, housekeeping, welcome, the plan, warm-up.</div>
+   <div class="play"><strong>2 First play</strong>Watch only. No feedback on teaching points. Find what to teach.</div>
+   <div><strong>3 Practice</strong>Teaching point, clear demo, drill with constraints, feedback, lots of reps.</div>
+   <div class="play"><strong>4 Second play</strong>Transfer under real game conditions. Now you reinforce.</div>
+   <div><strong>5 Wrap up</strong>Key takeaways, player reflection, link to next session, clean-up.</div>
+  </div>
+  <div class="grid3">
+   <div class="card"><h3>Why play first</h3><p>You see strengths and weaknesses in a real game, and you show players you care about how they play, not isolated skills. "I noticed many points ended with a backhand error" beats "Today we work on the backhand".</p></div>
+   <div class="card"><h3>First-play structures</h3><p>Dink to dink, volley to volley, groundstroke to volley, volley to groundstroke, or serve, return, plus 1.</p></div>
+   <div class="card"><h3>A practice plan names</h3><p>Objective, activity description, coaching focus, progressions and regressions, constraints, set-up, plus the tactic and one technical tip.</p></div>
+  </div>
+ </div></div>
+
+ <div class="band sec"><div class="wrap two">
+  <div>
+   <h2>Canadian Coaching Methodology</h2>
+   <p>Tactics-first and learner-centred. Ask "What do they need to learn?", not "What will I teach?"</p>
+   <div class="grid3">
+    <div class="card"><h3>Skills for learning</h3>Three Learning Laws, pickleball as an open skill, a game-based approach, an integrated approach.</div>
+    <div class="card"><h3>Environment for learning</h3>A caring coach; positive, organized, systematic; repetition; explicit and implicit feedback.</div>
+    <div class="card"><h3>Tools for learning</h3>Cooperative coaching style, varied feedback, the three learning modes, clear goal setting.</div>
+    <div class="card"><h3>Stages of learning</h3>Learn → Develop → Consolidate → Improve/Maintain → Integrate.</div>
+   </div>
+  </div>
+  <div>
+   <h2 id="core-tactics">The four core tactics</h2>
+   <p>They explain why a player picks a shot and how points are built and won.</p>
+   <div class="scroll"><table class="stack">
+    <thead><tr><th>Tactic</th><th>Lesson that teaches it</th></tr></thead>
+    <tbody>
+     <tr><td data-l="Tactic"><b>Consistency</b></td><td data-l="Lesson">Learn to Rally; Servers vs Returners</td></tr>
+     <tr><td data-l="Tactic"><b>Applying pressure</b></td><td data-l="Lesson">Two Friendlies and Play: why come to the net</td></tr>
+     <tr><td data-l="Tactic"><b>Handling pressure</b> (relieving, neutralizing)</td><td data-l="Lesson">Return Deep</td></tr>
+     <tr><td data-l="Tactic"><b>Neutralize</b></td><td data-l="Lesson">Third Shot Low: neutralize the opponent's ability to attack</td></tr>
+    </tbody></table></div>
+  </div>
+ </div></div>
+
+ <div class="band sec"><div class="wrap two">
+  <div>
+   <h2 id="safety">Safety</h2>
+   <div class="grid3">
+    <div class="card"><h3>Environmental</h3>Weather and its effects on the site.</div>
+    <div class="card"><h3>Equipment and facilities</h3>Quality and condition of gear and the venue.</div>
+    <div class="card"><h3>Human</h3>Participants and those around them: ability, fitness, behaviour, and the coach's training, supervision and decisions.</div>
+   </div>
+   <h3 style="margin-top:18px">Four scenarios from the course videos</h3>
+   <ol>
+    <li><b>Ball hopper mid-court:</b> trip hazard and distraction. Keep pathways clear.</li>
+    <li><b>Balls left on court:</b> even still balls are hazards. Keep the court clean.</li>
+    <li><b>Players too close:</b> beginners lack spatial awareness. You manage spacing and rotations.</li>
+    <li><b>Balls and players entering in 1v1:</b> one of the most common causes of falls and collisions. Stop play, clear balls, keep players in their court.</li>
+   </ol>
+  </div>
+  <div>
+   <h2 id="eap">Emergency Action Plan</h2>
+   <p>Every item is a deal-breaker (♦) in the evaluation. The venue should have its own plan; know it and build yours around it.</p>
+   <ol>
+    <li>Emergency telephone numbers</li>
+    <li>Location of medical profiles for each participant</li>
+    <li>Location of a fully-stocked first aid kit</li>
+    <li>A designated and briefed <b>call person</b> and <b>charge person</b></li>
+    <li>Directions to reach the activity site</li>
+   </ol>
+   <div class="two" style="gap:14px">
+    <div class="card"><h3>Information to gather</h3>Risks of the activity; participants' capabilities, limits, past injuries and medical info; emergency contacts; facility safety checklist.</div>
+    <div class="card"><h3>Actions to take</h3>Plan sessions; design and communicate the Emergency Action Plan; inspect equipment and facility; inform participants or caregivers of risks.</div>
+   </div>
+  </div>
+ </div></div>
+
+ <div class="band sec"><div class="wrap">
+  <h2>Standard and wheelchair rules</h2>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Rule area</th><th>Standard</th><th>Wheelchair</th><th>Same?</th><th>Say to players</th></tr></thead>
+   <tbody>
+    <tr><td data-l="Rule"><b>Bounce</b></td><td data-l="Standard">Serve and return must bounce. The ball may bounce only once before it is returned.</td><td data-l="Wheelchair">Up to two bounces; the second may land outside the court.</td><td data-l="Same?">Different</td><td data-l="Cue">"Up to two bounces, but not three."</td></tr>
+    <tr><td data-l="Rule"><b>Non-Volley Zone</b></td><td data-l="Standard">No volleying while touching the Non-Volley Zone (kitchen) or its line; momentum after a volley can't carry you in.</td><td data-l="Wheelchair">The chair is part of the player. Rear wheels decide Non-Volley Zone faults; front casters may enter.</td><td data-l="Same?">Different</td><td data-l="Cue">"Watch the rear wheels, not the front wheels."</td></tr>
+    <tr><td data-l="Rule"><b>Serve</b></td><td data-l="Standard">Underhand, contact below the waist, diagonal, clears the Non-Volley Zone (kitchen).</td><td data-l="Wheelchair">Same, and the player must stay in contact with the chair while serving.</td><td data-l="Same?">Mostly same</td><td data-l="Cue">"Same serve rules as standing pickleball."</td></tr>
+    <tr><td data-l="Rule"><b>Faults</b></td><td data-l="Standard">Hitting out, volleying from the Non-Volley Zone (kitchen), breaking the two-bounce rule, letting it bounce twice.</td><td data-l="Wheelchair">Mostly the same; two bounces allowed; Non-Volley Zone judged by rear wheels.</td><td data-l="Same?">Different</td><td data-l="Cue">"Focus on the two-bounce allowance and the rear-wheel rule."</td></tr>
+   </tbody></table></div>
+ </div></div>
+
+ <div class="band sec"><div class="wrap">
+  <h2 id="pathway">Your path to certification</h2>
+  <div class="path">
+   <div><h3>Sport safety</h3><ul><li>Respect in Sport, every 3 years</li><li>Background check, yearly</li><li>Code of Conduct, yearly</li><li>Declaration of good character, yearly</li></ul></div>
+   <div><h3>Online modules</h3><ul><li>National Coaching Certification Program (NCCP) Emergency Action Plan</li><li>National Coaching Certification Program (NCCP) Make Ethical Decisions (in The Locker)</li></ul></div>
+   <div><h3>Live training</h3><ul><li>Virtual webinars (3 hours)</li><li>1 day on court</li></ul></div>
+   <div><h3>Evaluation</h3><ul><li>Professionalism</li><li>Teaching</li><li>Emergency Action Plan</li><li>Make Ethical Decisions completed</li></ul></div>
+  </div>
+  <div class="grid3" style="margin-top:16px">
+   <div class="card"><h3>Met Standard, Honours</h3>All standards at the highest level, plus teaching or mentoring other instructors, or methods that could be a model for the sport.</div>
+   <div class="card"><h3>Met Standard</h3>Every ♦ deal-breaker shown in every evaluation.</div>
+   <div class="card"><h3>Incomplete</h3>A ♦ is missing somewhere. Retake within 12 months; two retake attempts per evaluation; fees apply.</div>
+   <div class="card"><h3>Repeat</h3>Professionalism not met. Retake the whole course at full price.</div>
+  </div>
+  <p class="lead" style="margin-top:14px">Professionalism issues go in three steps: 1 warning and clarification, 2 excluded from the final evaluations (re-take fee), 3 must repeat the course. Note: the pre-course workbook says "five evaluations" but lists four; the evaluation guide says four.</p>
+ </div></div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="view" id="v-quiz" hidden>
+ <div class="band"><div class="wrap">
+  <h2>Practice quiz</h2>
+  <div class="quizbar" id="quizbar"></div>
+  <div id="quizArea"></div>
+  <h3 style="margin-top:28px">Your mastery by topic</h3>
+  <p class="lead">Share of questions in each topic you got right the last time you answered them. Saved in this browser.</p>
+  <div class="mast" id="mast"></div>
+  <p><button class="btn" id="resetStats" type="button">Reset my progress</button></p>
+ </div></div>
+</section>
+
+<!-- ============ SELF-CHECK ============ -->
+<section class="view" id="v-self-check" hidden>
+ <div class="band"><div class="wrap">
+  <h2>Evaluation self-check</h2>
+  <p class="lead">The evaluator's rubric. Tick what you can do confidently, for example after a practice lesson with friends. <span class="dia">♦ items</span> are deal-breakers: all of them must be observed to meet standard.</p>
+  <div class="ev" id="ev"></div>
+  <p style="margin-top:16px"><button class="btn" id="resetEv" type="button">Clear all ticks</button></p>
+ </div></div>
+</section>
+</main>
+
+<footer class="band sec"><div class="wrap">
+ <h3>Sources</h3>
+ <p>All course content on this page is adapted from the following Tennis Canada documents. © Tennis Canada (2026). All rights reserved by Tennis Canada.</p>
+ <ul>
+  <li>Tennis Canada. (2026). <i>Pickleball Instructor 1: Course preparation</i> (pre-course workbook, virtual + in-person training).</li>
+  <li>Tennis Canada. (2026). <i>Pickleball Instructor 1: Workbook</i> (in-course workbook, virtual + in-person training).</li>
+  <li>Tennis Canada. (2026). <i>Pickleball Instructor 1: Evaluation guide</i>.</li>
+  <li>Tennis Canada. (2026). <i>Level 1 – Instructing Beginners: Post webinar preparation package</i>, including the linked guided-summary and sample-lesson videos.</li>
+ </ul>
+ <p>This is an unofficial personal study aid. It is not produced or endorsed by Tennis Canada, Pickleball Canada or the National Coaching Certification Program (NCCP); refer to the official materials and your Course Facilitator for the authoritative version. The "how to show it" tips for deal-breakers build on these documents; the call person and charge person roles follow the National Coaching Certification Program (NCCP) Emergency Action Plan module. Court positions are drawn to illustrate the drills, not to exact scale; cone placement "around 3/4 court" is approximate.</p>
+</div></footer>
+
+<script>
+{
+/* ---------- storage ---------- */
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const yt=id=>'https://youtu.be/'+id;
+
+/* ---------- lessons on court ---------- */
+const LESSONS=[
+ {id:'rally',name:'Learn to Rally',tactic:'Consistency',mins:'40 min across 5 activities',
+  focus:'Timing: ball centred on the paddle; contact at thigh height, between body and net, a comfortable distance away; relationship to the bounce (on the rise, at the peak, on the descent).',
+  steps:['Try to rally as a group of 4 with one ball, friendly and slow.','Introduce the continental ("handshake") grip: hold the paddle by the head and have them shake hands with the grip.','Self-rally groundstrokes: palm to the sky for forehands, knuckles to the sky for backhands.','Self-rally volleys with the same grip at varied heights.','3-2-1 Blast-Off: three self-rallies with good timing, then send it over. Count drops to 2, then 1, then free rally. Player says "yes" or "no" on timing; "no" restarts the count.','Friendly rally group attempt from near the baseline with slow, arcing balls.'],
+  videos:[['Guided summary','nVf7ad_qfxE'],['Sample group lesson','fWlcy4r3Yog']],
+  players:[[3,5,'A','a'],[3,15,'B','a'],[41,5,'C','b'],[41,15,'D','b']],
+  arrows:[[[3,5],[41,5],'w',.25],[[41,15],[3,15],'w',.25],[[6,10],[38,10],'k',.18]],
+  notes:[[10,2,'Slow, arcing, friendly balls']]},
+ {id:'net',name:'Two Friendlies and Play',tactic:'Applying pressure',mins:'20 min',
+  focus:'Coming to the net to volley steals time: the ball has less distance to travel.',
+  steps:['Send two friendly balls (each must bounce), then play to win. Explain how a rally is won: out, net, two bounces.','After a few points, ask how they tried to cause trouble: move opponents, hit fast, hit low.','Place cones around 3/4 court. The rally winner gets a bonus point for each of their players between the cones and the net.','Mention that the returning team gets the first chance to move to the net (two-bounce rule).'],
+  videos:[['Guided summary','blATQrxodI4'],['Sample group lesson','UTCtyhc7WwQ']],
+  cones:[7.5,36.5],zones:[[7.5,22,'Bonus zone'],[22,36.5,'Bonus zone']],
+  players:[[5,5,'A','a'],[12,15,'B','a'],[33,5,'C','b'],[41,15,'D','b']],
+  arrows:[[[5,5],[13,5],'run',0],[[41,15],[32,15],'run',0],[[12,15],[33,6],'k',.12]]},
+ {id:'deep',name:'Serve and Deep Return',tactic:'Handling pressure',mins:'12 min',
+  focus:'A short return leaves the returning team less time at the net. Ball height and speed control depth.',
+  steps:['Set four cones at 3/4 court.','In pairs, one ball per pair, spread down the line.','One player serves to the service box; the returner tries to land the return beyond the cones.','Switch after three attempts.'],
+  videos:[['Guided summary','zdj3_J8XYK0'],['Sample group lesson','I44ZI1h_A_E']],
+  cones:[7.5],zones:[[0,7.5,'Deep return target']],
+  players:[[-1,15,'S','a'],[45,5,'R','b']],
+  arrows:[[[-1,15],[36,6],'y',.12],[[45,5],[4,13],'c',-.15]]},
+ {id:'third',name:'Third Shot Low',tactic:'Neutralize',mins:'12 min',
+  focus:'When opponents are at the net, keep the third shot low (max 1.5 paddle heights over the net) so it is hard to attack. Any speed: height is the focus.',
+  steps:['In pairs, one ball per pair, down the line.','Serve to the service box; the returner returns to the server and comes to the net.','Server hits the third shot low to the net, no more than 1.5 paddle heights.','Switch after each attempt.'],
+  videos:[['Guided summary','3BeYu0R0iYQ'],['Sample group lesson','Dgtn5wD-zmE']],
+  players:[[-1,15,'S','a'],[45,5,'R','b'],[29.8,5,'R','g']],
+  arrows:[[[-1,15],[36,6],'y',.12],[[45,5],[5,14],'w',-.12],[[45,5],[30.6,5],'run',0],[[3,14],[27,7],'c',.06]],
+  notes:[[22,19,'Third shot: low over the net']]},
+ {id:'svr',name:'Servers vs Returners',tactic:'Consistency + rules',mins:'18 min with real points',
+  focus:'Serve crosscourt into the box, then everyone on the returning team gets to the Non-Volley Line.',
+  steps:['One team serves, the other returns. Serve crosscourt into the service box.','Returner hits the return and both returners run to the Non-Volley Line. Play out the point with rally scoring.','Each server hits two serves: one from the right, one from the left.','After a few points: the returner\'s partner can start at the Non-Volley Line, since the serve must be crosscourt.','Play to seven, then switch serving teams.','Real points: win the rally and the server serves again from the other side; lose it and the partner serves. Then introduce first server and second server.'],
+  videos:[['Guided summary','_A5DRbJ-Qsk'],['Sample group lesson','-VSaqGv0bew']],
+  players:[[-1,15,'S','a'],[-1,5,'S','a'],[45,5,'R','b'],[30,15,'P','b']],
+  arrows:[[[-1,15],[36,6],'y',.12],[[45,5],[30.6,5],'run',0],[[45,5],[8,12],'w',-.12]],
+  notes:[[37,19,'Partner starts at the Non-Volley Line']]},
+ {id:'nvz',name:'Kitchen and wheelchair rules',tactic:'Rules',mins:'Reference',
+  focus:'For wheelchair players, the rear wheels decide Non-Volley Zone faults. Front casters may roll into the kitchen.',
+  steps:['Standing: no volley while touching the Non-Volley Zone (kitchen) or its line, and momentum after a volley may not carry you in.','Wheelchair: the chair is part of the player. Rear wheels on the Non-Volley Zone (kitchen) = fault on a volley.','Wheelchair players may let the ball bounce twice; the second bounce may be outside the court.','Serve rules are the same; the player stays in contact with the chair while serving.'],
+  videos:[],
+  zones:[[15,22,'Non-Volley Zone, 7 ft'],[22,29,'Non-Volley Zone, 7 ft']],chair:true}
+];
+const svg=document.getElementById('court');let cur=LESSONS[0];
+const chipsEl=document.getElementById('lessonChips');
+chipsEl.innerHTML=LESSONS.map(l=>`<button class="btn" type="button" data-l="${l.id}">${esc(l.name)}</button>`).join('');
+chipsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickLesson(b.dataset.l)});
+const COL={y:'#d8f03a',w:'#ffffff',c:'#ff6b4a',k:'#ffffff'};
+function drawCourt(){
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+ const small=W<520,m=small?14:34;
+ const s=Math.min((W-2*m)/46,(H-2*m)/21),ox=(W-44*s)/2,oy=(H-20*s)/2;
+ const X=x=>ox+x*s,Y=y=>oy+y*s,L=cur;let o='';
+ o+=`<defs>${Object.entries(COL).map(([k,c])=>`<marker id="m${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('')}<marker id="mrun" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f1b33"/></marker></defs>`;
+ o+=`<rect x="${X(-.6)}" y="${Y(-.6)}" width="${45.2*s}" height="${21.2*s}" rx="6" fill="rgba(0,0,0,.12)"/>`;
+ o+=`<rect x="${X(0)}" y="${Y(0)}" width="${44*s}" height="${20*s}" fill="#2457b8"/>`;
+ o+=`<rect x="${X(15)}" y="${Y(0)}" width="${14*s}" height="${20*s}" fill="#3b6fd0"/>`;
+ (L.zones||[]).forEach(z=>{o+=`<rect x="${X(z[0])}" y="${Y(0)}" width="${(z[1]-z[0])*s}" height="${20*s}" fill="#d8f03a" opacity=".28"/>`});
+ const ln=(a,b,c,d,w=2)=>`<line x1="${X(a)}" y1="${Y(b)}" x2="${X(c)}" y2="${Y(d)}" stroke="#fff" stroke-width="${w}"/>`;
+ o+=`<rect x="${X(0)}" y="${Y(0)}" width="${44*s}" height="${20*s}" fill="none" stroke="#fff" stroke-width="2.5"/>`+ln(15,0,15,20)+ln(29,0,29,20)+ln(0,10,15,10)+ln(29,10,44,10);
+ o+=`<line x1="${X(22)}" y1="${Y(-1)}" x2="${X(22)}" y2="${Y(21)}" stroke="#0f1b33" stroke-width="${Math.max(4,s*.35)}"/>`;
+ (L.cones||[]).forEach(cx=>{for(let i=0;i<4;i++){const cy=2.5+i*5,px=X(cx),py=Y(cy),r=Math.max(5,s*.45);o+=`<path d="M${px-r} ${py+r*.7}L${px} ${py-r}L${px+r} ${py+r*.7}z" fill="#ff8a1f" stroke="#7a3500" stroke-width="1"/>`}});
+ L.arrows&&L.arrows.forEach(([a,b,k,bend])=>{const x1=X(a[0]),y1=Y(a[1]),x2=X(b[0]),y2=Y(b[1]);const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1;const cx=mx-dy*bend,cy=my+dx*bend;
+  if(k==='run')o+=`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#0f1b33" stroke-width="3" stroke-dasharray="6 5" fill="none" marker-end="url(#mrun)"/>`;
+  else o+=`<path class="ballpath" d="M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}" stroke="${COL[k]}" stroke-width="${k==='c'?4:3}" stroke-dasharray="${k==='k'?'2 6':'14 6'}" stroke-linecap="round" fill="none" marker-end="url(#m${k})"/>`});
+ if(L.chair){const px=X(28.6),py=Y(6),r=Math.max(10,s*1.1);o+=`<g><rect x="${px}" y="${py-r*.9}" width="${r*1.8}" height="${r*1.8}" rx="4" fill="#0f1b33" opacity=".85"/><circle cx="${px+r*.3}" cy="${py-r}" r="${r*.55}" fill="#ff6b4a" stroke="#fff" stroke-width="2"/><circle cx="${px+r*.3}" cy="${py+r}" r="${r*.55}" fill="#ff6b4a" stroke="#fff" stroke-width="2"/><circle cx="${px-r*.5}" cy="${py-r*.6}" r="${r*.22}" fill="#fff"/><circle cx="${px-r*.5}" cy="${py+r*.6}" r="${r*.22}" fill="#fff"/></g>`;
+  if(!small)o+=`<text x="${px+r*2.4}" y="${py+5}" fill="#fff">Rear wheels (coral) decide the fault</text>`;}
+ (L.players||[]).forEach(([x,y,t,team])=>{const r=Math.max(11,s*.95);const fill=team==='a'?'#ffffff':team==='g'?'rgba(216,240,58,.45)':'#d8f03a';o+=`<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="${fill}" stroke="#0f1b33" stroke-width="2"${team==='g'?' stroke-dasharray="3 3"':''}/><text x="${X(x)}" y="${Y(y)+5}" text-anchor="middle" fill="#0f1b33">${t}</text>`});
+ if(!small){o+=`<text x="${X(22)}" y="${Y(0)-10}" text-anchor="middle" fill="#fff">Net</text>`;
+  (L.zones||[]).forEach(z=>{o+=`<text x="${X((z[0]+z[1])/2)}" y="${Y(20)+20}" text-anchor="middle" fill="#fff">${esc(z[2])}</text>`});
+  if(L.cones)o+=`<text x="${X(L.cones[0])}" y="${Y(0)-10}" text-anchor="middle" fill="#fff">Cones ≈ ¾ court</text>`;
+  (L.notes||[]).forEach(([x,y,t])=>{o+=`<text x="${X(x)}" y="${Y(y)}" text-anchor="middle" fill="#fff" style="paint-order:stroke;stroke:#1b4592;stroke-width:4px">${esc(t)}</text>`})}
+ svg.innerHTML=o;
+}
+function pickLesson(id){cur=LESSONS.find(l=>l.id===id)||LESSONS[0];
+ chipsEl.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.l===cur.id));
+ const n=document.getElementById('lessonNotes');
+ n.innerHTML=`<h3>${esc(cur.name)}</h3><div class="meta"><span class="tag">Tactic: ${esc(cur.tactic)}</span><span class="tag">${esc(cur.mins)}</span></div><p><b>Teaching point:</b> ${esc(cur.focus)}</p><ol>${cur.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`+
+ (cur.id==='third'?`<svg viewBox="0 0 300 96" style="width:100%;max-width:320px;display:block;margin:8px 0" role="img" aria-label="Side view: the third shot crosses the net within 1.5 paddle heights"><rect x="0" y="0" width="300" height="96" rx="8" fill="#2457b8"/><rect x="0" y="30" width="300" height="30" fill="#d8f03a" opacity=".3"/><line x1="0" y1="86" x2="300" y2="86" stroke="#fff" stroke-width="2"/><line x1="150" y1="60" x2="150" y2="86" stroke="#0f1b33" stroke-width="6"/><path d="M20 82Q150 22 280 84" fill="none" stroke="#ff6b4a" stroke-width="3"/><text x="150" y="20" text-anchor="middle" fill="#fff" font-size="12" font-family="Archivo">Band: up to 1.5 paddle heights over the net</text></svg>`:'')+
+ (cur.videos.length?`<div class="vid">${cur.videos.map(([t,v])=>`<a href="${yt(v)}" target="_blank" rel="noopener">▶ ${esc(t)}</a>`).join('')}</div>`:'');
+ drawCourt();}
+const courtRO=new ResizeObserver(drawCourt);courtRO.observe(svg);
+
+/* ---------- 2-hour timeline ---------- */
+const THEMES={w:['Welcome / wrap','#c9d3e6'],r:['Learn to Rally','#d8f03a'],n:['Two Friendlies, Why come to the net','#ff9a7f'],s:['Serve, deep return, third shot','#8fb5ff'],v:['Servers vs Returners, real points','#7fe0b0']};
+const TL=[['Welcome / Meet and greet',5,'w','Short and friendly. Cover housekeeping and safety.'],['Try to rally (group of 4)',5,'r','One ball for the group, send it back and forth in a friendly way.'],['Self-rally groundstrokes',10,'r','Introduce the continental (handshake) grip, not the focus. Palm to the sky on forehands, knuckles to the sky on backhands. Introduce timing.'],['Self-rally volleys',10,'r','Same grip. Keep timing: centred on the paddle, between body and net, comfortable distance, varied heights.'],['3-2-1 Blast-Off',10,'r','Three self-rallies with good timing, then send it over; drop to 2, then 1, then rally freely. Include volleys and groundstrokes.'],['Friendly rally group attempt',5,'r','From near the baseline, slow arcing balls. Self-rallies allowed.'],['Two Friendlies and Play',10,'n','Two friendly bounced balls, then play to win. Explain how rallies are won.'],['Two Friendlies with bonus points',10,'n','Cones at about 3/4 court. Bonus point per winning player between cones and net. Returning team can reach the net first.'],['Serve and Deep Return',12,'s','Pairs down the line; return beyond the cones; switch after three attempts.'],['Third Shot Low',12,'s','Third shot no higher than 1.5 paddle heights over the net; switch after each attempt.'],['Servers vs Returners',10,'v','Crosscourt serves, both returners to the Non-Volley Line, rally scoring, two serves each, play to 7.'],['Real points (rally scoring)',8,'v','Server keeps serving while winning, from the other side; then the partner; then first and second server.'],['Wrap up and debrief',5,'w','End on a high. Praise effort, reassure about scoring, answer questions, promote next programs.']];
+const total=TL.reduce((a,b)=>a+b[1],0);
+const tlEl=document.getElementById('tl');
+tlEl.innerHTML=TL.map((t,i)=>`<button type="button" data-i="${i}" style="flex:${t[1]};background:${THEMES[t[2]][1]}" aria-label="${esc(t[0])}, ${t[1]} minutes" aria-pressed="false">${t[1]}′</button>`).join('');
+document.getElementById('tlkey').innerHTML=Object.values(THEMES).map(([n,c])=>`<span><b style="background:${c}"></b>${esc(n)}</span>`).join('')+`<span>Total ${total} min</span>`;
+let start=0;const starts=TL.map(t=>{const s=start;start+=t[1];return s});
+function pickTL(i){tlEl.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));const t=TL[i];
+ document.getElementById('tlDetail').innerHTML=`<h3>${esc(t[0])}</h3><div class="meta"><span class="tag">${t[1]} min</span><span class="tag">Minute ${starts[i]} to ${starts[i]+t[1]}</span><span class="tag">${esc(THEMES[t[2]][0])}</span></div><p>${esc(t[3])}</p>`}
+tlEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickTL(+b.dataset.i)});
+
+/* ---------- FUNbrella ---------- */
+const QS=[
+ {n:'Caring Instructor',c:'#ff6b4a',d:'Professional, punctual, organized, communicates well, builds relationships with players.',ev:[['Positive, supportive and motivating (voice tone and volume, smile, energy)',1],['Led effectively by gaining and keeping the group\'s attention',0],['Used all players\' names',0]]},
+ {n:'Making Friends',c:'#ffb347',d:'Opportunities to build relationships through rotations, team activities and so on.',ev:[['Players changing partners (rotations)',1],['Promoted teamwork and working together',0],['Created a fun and inclusive atmosphere',0]]},
+ {n:'Active Participation',c:'#d8f03a',d:'Maximize activity: minimize waiting, breaks, lines and coach talk.',ev:[['Safe and controlled environment at all times',1],['Maximized activity time, minimized downtime',1]]},
+ {n:'Optimal Challenge',c:'#7fe0b0',d:'Keep activities in the Optimal Challenge Zone, about 75% success, by adjusting difficulty. The rubric calls it Appropriate Challenge.',ev:[['Included a way to measure success',1],['Adjusted degree of difficulty as needed',0]]},
+ {n:'Improvement',c:'#8fb5ff',d:'Activities and feedback that improve technical and tactical skills in a Play, Practice, Play format.',ev:[['Provided tactical context (activities improve point play)',1],['Clear instructions and demonstrations',0],['Regular feedback on target competencies',0],['Used Ball Controls and P.A.S. principles',0],['Activities maximized active and learning time on the targeted skill',0],['Focused on one skill at a time',0]]}];
+const umb=document.getElementById('umb');
+(function(){const cx=260,cy=210,R=220;let o='';const n=QS.length;
+ for(let i=0;i<n;i++){const a0=Math.PI+i*Math.PI/n,a1=Math.PI+(i+1)*Math.PI/n;const x0=cx+R*Math.cos(a0),y0=cy+R*Math.sin(a0),x1=cx+R*Math.cos(a1),y1=cy+R*Math.sin(a1);const mx=(x0+x1)/2,my=(y0+y1)/2;const sx=cx+(mx-cx)*.86,sy=cy+(my-cy)*.86+14;
+  o+=`<path data-i="${i}" tabindex="0" role="button" aria-label="${QS[i].n}" d="M${cx} ${cy-150}L${x0} ${y0}Q${sx} ${sy} ${x1} ${y1}Z" fill="${QS[i].c}" stroke="var(--bg)" stroke-width="3"/>`}
+ o+=`<path d="M${cx} ${cy-160}L${cx} ${cy+90}q0 24 -22 24q-20 0 -20 -18" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/><circle cx="${cx}" cy="${cy-160}" r="7" fill="var(--ink)"/>`;
+ o+=`<text x="${cx+34}" y="${cy+70}" font-family="Archivo" font-weight="800" font-size="30" fill="var(--ink)">FUN</text>`;
+ umb.innerHTML=o})();
+document.getElementById('qsList').innerHTML=QS.map((q,i)=>`<button type="button" data-i="${i}" aria-pressed="false"><i style="background:${q.c}"></i>${esc(q.n)}</button>`).join('');
+function pickQS(i){document.querySelectorAll('#qsList button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));umb.querySelectorAll('path[data-i]').forEach((p,j)=>p.style.opacity=j===i?1:.45);const q=QS[i];
+ document.getElementById('qsDetail').innerHTML=`<h3>${esc(q.n)}</h3><p>${esc(q.d)}</p><b>Teaching evaluation evidence</b><ul>${q.ev.map(([t,d])=>`<li>${d?'<span class="dia">♦ </span>':''}${esc(t)}</li>`).join('')}</ul>`}
+document.getElementById('qsList').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickQS(+b.dataset.i)});
+umb.addEventListener('click',e=>{const p=e.target.closest('path[data-i]');if(p)pickQS(+p.dataset.i)});
+umb.addEventListener('keydown',e=>{const p=e.target.closest('path[data-i]');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickQS(+p.dataset.i)}});
+
+/* ---------- question bank ---------- */
+const C={P:'Pathway and evaluation',M:'Methodology and tactics',Q:'Quality Standards',L:'Lesson structure',S:'Sample lessons',F:'Safety and Emergency Action Plan',R:'Rules and wheelchair'};
+const SRC={pre:'Tennis Canada (2026), Pre-course workbook',in:'Tennis Canada (2026), In-course workbook',ev:'Tennis Canada (2026), Evaluation guide',hw:'Tennis Canada (2026), Post-webinar package'};
+const QS5=['Caring Instructor','Making Friends','Active Participation','Appropriate Challenge','Improvement'],RK=['Environmental','Equipment and facilities','Human'];
+const mk=(c,q,a,bk,w,src)=>[c,q,[a,...bk.filter(b=>b!==a).slice(0,3)],w,src];
+const B=[
+ ['P','How many evaluation components does the Evaluation Guide list for Instructor 1?',['Four','Three','Five','Six'],'Professionalism, Teaching, Emergency Action Plan and National Coaching Certification Program (NCCP) Make Ethical Decisions. (The pre-course workbook says "five" but lists the same four.)','ev'],
+ ['P','A candidate does not meet standard on Professionalism. Which grade results?',['Repeat: retake the whole course at full price','Incomplete: retake that evaluation within 12 months','Met Standard with an action plan','Excluded only from the teaching evaluation'],'A Repeat grade comes from Professionalism and means retaking the entire course at full price.','ev'],
+ ['P','After an Incomplete, how long do you have to retake the evaluation(s)?',['12 months from the initial evaluation date','6 months','24 months','Until the next course runs'],'You have 12 months from the initial evaluation date.','ev'],
+ ['P','How many retake attempts do you get for each evaluation?',['Two','One','Three','Unlimited within 12 months'],'Two retake attempts per evaluation, with fees, within 12 months.','ev'],
+ ['P','What does the ♦ symbol mean on the evaluation tools?',['Deal-breaker evidence: all must be observed to meet standard','Evidence needed only for Honours','Optional evidence the Course Facilitator may skip','Evidence assessed by video only'],'♦ items are deal-breakers. Other red evidence is important but not required.','ev'],
+ ['P','What extra does Met Standard with Honours require?',['Teaching or mentoring other instructors, or methods that could be a model for the sport','A perfect score on every written quiz in the course','Completing two additional National Coaching Certification Program (NCCP) eLearning modules','Delivering a full 2-hour lesson during the evaluation'],'Honours: highest level on all evaluations plus mentoring others and/or model methods.','ev'],
+ ['P','When is National Coaching Certification Program (NCCP) Make Ethical Decisions completed?',['Outside the course, before or after, through The Locker','On the in-person day','Only after certification is granted','During the webinar'],'Make Ethical Decisions (MED) is an e-learning module done outside the course in The Locker. No certification until it is complete.','ev'],
+ ['P','What can you do if you prefer not to take the teaching evaluation at the end of the course?',['Practise and submit a video later','Skip it if your workbook is complete','Take a written exam instead','Have a peer evaluate you'],'The guide allows a later video submission.','ev'],
+ ['P','Who is eligible to take the evaluations?',['Candidates who attend the whole course','Anyone who completed the pre-course workbook','Anyone with an National Coaching Certification Program (NCCP) number','Candidates who attended the webinar only'],'You must attend the course in its entirety. Going direct to evaluation requires contacting the coaching office.','ev'],
+ ['P','How often is the Respect in Sport training renewed on the pathway?',['Every 3 years','Every year','Every 5 years','Once only'],'Respect in Sport every 3 years; background check, Code of Conduct and declaration of good character every year.','pre'],
+ ['P','What is the second step if professionalism issues continue during the course?',['Excluded from the final evaluations','A written warning to the federation','Must repeat the course','Loss of Tennis Professionals Association (TPA) membership'],'Step 1 warning and clarification, Step 2 excluded from evaluation (re-take fee), Step 3 repeat the course.','in'],
+ ['P','Which is a ♦ professionalism evidence item?',['Received feedback in a positive and constructive manner','Completed the in-course workbook thoughtfully','Brought their own paddle','Asked at least one question per session'],'The workbook item is not a deal-breaker. Dignity and respect, engagement, receiving feedback well, punctuality and professional demeanour are.','ev'],
+ ['M','The Canadian Coaching Methodology is described as:',['Tactics-first','Technique-first','Fitness-first','Results-first'],'It is a tactics-first methodology following four learner-centred principles.','in'],
+ ['M','In a learner-centred approach, what question replaces "What will I teach?"',['What do they need to learn?','What drills do I know best?','What does the curriculum say next?','What did I teach last week?'],'Learner-centred coaching starts from what players need to learn.','in'],
+ ['M','Which is NOT one of the four Principles of On-Court Learning?',['Equipment for learning','Skills for learning','Tools for learning','Stages of learning'],'The four are Skills, Environment, Tools and Stages for Learning.','in'],
+ ['M','Under Skills for Learning, pickleball should be taught as:',['An open skill','A closed skill','A fixed sequence of strokes','A fitness activity'],'Three Learning Laws, open skill, game-based and integrated approach.','in'],
+ ['M','Which coaching style is listed as a Tool for Learning?',['Cooperative','Command','Laissez-faire','Authoritarian'],'Cooperative style, varied feedback, three learning modes and clear goal setting.','in'],
+ ['M','Which is NOT one of the four core tactics?',['Overpowering','Consistency','Neutralize','Handling pressure'],'Consistency, Neutralize, Applying Pressure and Handling Pressure.','in'],
+ ['M','What do the core tactics explain?',['Why players choose shots and how points are built and won','How to grip the paddle','The order of the serving rotation','How to score a tournament'],'They show the purpose behind each shot rather than a list of strokes.','in'],
+ ['M','Coming to the net to volley is mainly an example of:',['Applying pressure','Consistency','Handling pressure','Neutralize'],'A shorter distance means less time for opponents.','hw'],
+ ['M','Returning deep is mainly about:',['Relieving pressure and neutralizing','Applying pressure with power','Consistency in the dink game','Winning the point outright'],'Return Deep: relieve pressure and neutralize.','hw'],
+ ['M','Keeping the third shot low aims to:',['Neutralize the opponents\' ability to attack at the net','Force opponents to lob over your head','Win the point outright with speed','Pull opponents back to the baseline'],'Low shots are difficult to attack.','hw'],
+ ['Q','What is the FUNbrella?',['The five Quality Standards that create an overall experience of fun','A warm-up game','A rule for wet weather','A rotation system for doubles'],'It depicts the five Quality Standards under one umbrella of fun.','in'],
+ ['Q','About what success rate marks the Optimal Challenge Zone?',['75%','50%','90%','100%'],'Adjust difficulty so players succeed about 75% of the time.','in'],
+ ['Q','Which Quality Standard is about minimizing waiting, lines and coach talk?',['Active Participation','Caring Instructor','Making Friends','Improvement'],'Active Participation maximizes activity time.','in'],
+ ['Q','Which ♦ deal-breaker sits under Making Friends in the teaching evaluation?',['Players changing partners (rotations)','Used all players\' names','Created a fun atmosphere','Promoted teamwork'],'Rotations are the deal-breaker; the others are important but not required.','ev'],
+ ['Q','Which ♦ deal-breaker sits under Appropriate Challenge?',['Included a way to measure success','Adjusted difficulty as needed','Used Ball Controls','Focused on one skill at a time'],'You must include a way to measure success.','ev'],
+ ['Q','Which ♦ deal-breaker sits under Improvement?',['Provided tactical context: activities improve point play','Used Ball Controls and P.A.S. principles','Gave individual feedback after every ball','Demonstrated every stroke before each drill'],'Tactical context is the only ♦ under Improvement.','ev'],
+ ['Q','Which ♦ deal-breaker sits under Caring Instructor?',['Positive, supportive and motivating','Used all players\' names','Arrived 30 minutes early','Wore a uniform'],'Tone, volume, smile and energy.','ev'],
+ ['Q','Are the Quality Standards optional?',['No. They are not optional or a matter of style','Yes, for beginner sessions','Only Caring Instructor is required','Only in the teaching evaluation'],'The workbook says they are not optional and not stylistic preferences.','in'],
+ ['Q','Fostering Improvement asks you to focus on one skill and provide all of these EXCEPT:',['A full technical breakdown of every stroke','Tactical context','Clear, concise demos and instructions','A high volume of targeted repetitions'],'Tactical context, clear demos, regular feedback on target competencies, high volume of reps.','hw'],
+ ['L','During the first play period, the instructor should:',['Observe, with no feedback on teaching points','Correct every error','Explain the scoring system in detail','Run a closed drill'],'The first play is purely observational.','in'],
+ ['L','What is the second play period for?',['Applying new skills in real points and reinforcing learning','Introducing a new grip to the group','A gentle warm-up before practice','Assessing players\' fitness levels'],'It connects skills to the game and shows how much learning has consolidated.','in'],
+ ['L','Which belongs at the beginning of a session?',['Safety check, equipment, welcome, review, plan and warm-up','Consolidating learning and praising effort','Competitive tournament play','Naming next programs'],'The end of the session consolidates and points to what comes next.','in'],
+ ['L','Which is NOT listed as a structure for the 1st Play?',['Overhead to lob','Dink to dink','Volley to volley','Serve, return, plus 1'],'Listed: dink-dink, volley-volley, groundstroke-volley, volley-groundstroke, serve-return-plus 1.','in'],
+ ['L','Why open with play instead of "Today we work on the backhand"?',['You see real needs and give players a strong reason to learn','It saves the instructor time when planning','Beginners usually dislike structured drills','It fills time while late players arrive'],'Play gives context and motivation: "I noticed many points ended with a backhand error".','in'],
+ ['L','What is the coaching focus of the 2nd Play in the lesson plan?',['Transfer learnings under authentic game conditions','Teach a new technique','Cool down','Assess equipment'],'Lesson plan example: transfer under authentic game conditions.','in'],
+ ['S','Which grip is introduced in the sample lesson?',['Continental','Eastern forehand','Western','Semi-western'],'Hold the paddle by the head and have the player shake hands with the grip. It is not the focus of the session.','in'],
+ ['S','In self-rally, what is the forehand cue?',['Palm to the sky','Knuckles to the sky','Palm to the ground','Thumb up the grip'],'Palm to the sky for forehands, knuckles to the sky for backhands.','in'],
+ ['S','Which is a part of Timing on groundstrokes?',['Ball centred on the paddle, at thigh height, between body and net','Contact above the head, as high as possible','Maximum paddle speed through the ball','Feet together and still at contact'],'Plus a comfortable distance from the body and the relationship to the bounce (rise, peak, descent).','in'],
+ ['S','In 3-2-1 Blast-Off, a player answers "no" on their timing. What happens?',['They restart their self-rally count','They send the ball anyway','They swap partners','The coach feeds a new ball'],'Only a "yes" lets them send the ball across.','in'],
+ ['S','In 3-2-1 Blast-Off, what does "palm facing forward" do?',['Squares the paddle face toward the target','Creates lift for a self-rally','Adds topspin','Closes the face for a dink'],'Palm to the sky lifts; palm forward squares to target; knuckles forward on the backhand.','in'],
+ ['S','In Two Friendlies and Play, each friendly ball must:',['Bounce before it is hit','Be a volley','Land in the kitchen','Be hit crosscourt'],'Two friendly bounced balls, then play to win.','in'],
+ ['S','With bonus points, how does a winning team earn extra points?',['One per player between the cones and the net','One per volley in the rally','Two if they win with a lob','One per player at the baseline'],'Cones at about 3/4 court; players in front of them score bonus points.','in'],
+ ['S','Who gets the first chance to move toward the net, and why?',['The returning team, because of the two-bounce rule','The serving team, because they hit first','Whoever is closest','Neither, both stay back'],'The serve and return must bounce, so the returners can advance first.','in'],
+ ['S','In Serve and Deep Return, when do partners switch?',['After three attempts','After each attempt','After ten minutes','After a missed return'],'Return beyond the cones; switch after three attempts.','in'],
+ ['S','What controls the depth of the return, according to the lesson?',['Ball height and speed','Grip pressure only','Footwork only','Paddle weight'],'Explain that height and speed influence depth.','in'],
+ ['S','In Third Shot Low, what is the maximum height over the net?',['1.5 paddle heights','3 paddle heights','Net height only','Any height, as long as it is slow'],'Any speed is fine, height is the focus. Switch after each attempt.','in'],
+ ['S','In Servers vs Returners, how many serves does each server hit?',['Two','One','Three','Until they miss'],'One from the right, one from the left. Play until one team wins seven, then switch.','in'],
+ ['S','Why can the returner\'s partner start at the Non-Volley Line?',['The serve must go crosscourt, so it will not come to them','It is a special rule for beginner play','So they can protect the returner from attacks','Because the serving team agrees to allow it'],'They can "get a head start".','in'],
+ ['S','In real points, the serving team wins the rally. What happens?',['The server serves again, from the opposite court','The partner serves','The other team serves','The server serves again from the same court'],'Lose the rally and the partner serves; lose both and the other team serves, starting from the right.','in'],
+ ['S','In the wrap up, what does the workbook suggest saying about scoring?',['Don\'t worry: they will likely play with people who know it','Memorize it before the next session','It will be tested next week','Always use traditional scoring'],'End on a high, praise effort, answer questions, promote next programs.','in'],
+ ['F','Which are the three categories of risk?',['Environmental, equipment and facilities, human','Physical, mental, social','Weather, injury, legal','Low, medium, high'],'The pre-course workbook names these three.','pre'],
+ ['F','Why is a ball hopper in the middle of the court a problem?',['It is a trip hazard and distracts players','It slows the session','Balls go stale','It breaks the net'],'Place equipment intentionally and keep pathways clear.','in'],
+ ['F','What does the workbook call one of the most common causes of falls and collisions?',['Loose balls rolling into play and players chasing them','Wet shoes on an indoor court','Paddle grips slipping from sweat','Players standing too long at the net'],'Stop play to clear balls and keep players in their own court.','in'],
+ ['F','Which is NOT a required element of your Emergency Action Plan?',['A weekly weather forecast','Emergency telephone numbers','Location of the first aid kit','Directions to the site'],'Required: numbers, medical profile location, first aid kit location, call and charge person, directions.','ev'],
+ ['F','Which two roles must the Emergency Action Plan designate and brief?',['Call person and charge person','Captain and vice-captain','Referee and line judge','First aider and driver'],'Both must be designated and briefed.','ev'],
+ ['F','The venue already has an emergency plan. What should you do?',['Know it and build it into your own Emergency Action Plan','Use theirs and skip your own','Ignore it','Ask players to read it'],'You still need your own plan, informed by the venue\'s.','pre'],
+ ['F','Which is "information to gather" rather than an "action to take"?',['Participants\' past injuries and medical information','Inspect equipment and facility','Plan your sessions','Inform participants of risks'],'Gather: risks, capabilities and medical info, emergency contacts, facility checklist.','pre'],
+ ['F','Which benefit of the Tennis Professionals Association (TPA) Premium Subscription protects you while teaching?',['Instructor liability insurance','A free paddle','Automatic Honours','Exemption from background checks'],'Plus newsletter, resource library, priority professional development access and job postings.','in'],
+ ['R','In standard pickleball, how many times may the ball bounce before it is returned?',['Once','Twice','Never','Twice on the serve only'],'One bounce maximum.','pre'],
+ ['R','How many bounces is a wheelchair player allowed?',['Up to two, and the second may be outside the court','Up to three','One, like standing players','Unlimited inside the court'],'"Up to two bounces, but not three."','pre'],
+ ['R','For a wheelchair player, what decides a Non-Volley Zone fault?',['The rear wheels','The front casters','The player\'s feet','The footplate'],'"Watch the rear wheels, not the front wheels."','pre'],
+ ['R','What extra serve requirement applies to wheelchair players?',['Stay in contact with the wheelchair while serving','Serve from inside the baseline','Serve overhand','Serve from the centre line'],'Otherwise the same: underhand, below the waist, diagonal, clears the Non-Volley Zone (kitchen).','pre'],
+ ['R','Which is a standard serve rule?',['Underhand, contact below the waist, diagonal, clears the Non-Volley Zone (kitchen)','Overhand allowed on the second serve only','Serve must land inside the Non-Volley Zone','Any direction, as long as it is underhand'],'Serving rules are the same for wheelchair players.','pre'],
+ ['R','Momentum after a volley carries a standing player into the kitchen. Is it a fault?',['Yes','No, the volley was already hit','Only if they touch the net','Only in tournaments'],'Momentum after a volley can\'t carry a player into the Non-Volley Zone (kitchen).','pre'],
+ ['M','Which is the correct order of the five stages of learning?',['Learn → Develop → Consolidate → Improve/Maintain → Integrate','Learn → Consolidate → Develop → Integrate → Improve/Maintain','Develop → Learn → Consolidate → Integrate → Improve/Maintain','Learn → Develop → Integrate → Consolidate → Improve/Maintain'],'Learn, Develop, Consolidate, Improve/Maintain, Integrate.','in'],
+ ['L','Which is the correct order of the lesson plan?',['Meet and greet → 1st Play → Practice → 2nd Play → Wrap up','Meet and greet → Practice → 1st Play → 2nd Play → Wrap up','Warm-up → Practice → Practice → Play → Wrap up','Meet and greet → Practice → Play → Practice → Wrap up'],'Play, Practice, Play, bookended by the greeting and the wrap-up.','in'],
+ ['P','What is the first step if a candidate shows unprofessional behaviour?',['Warning and clarification','Excluded from evaluation','Must repeat the course','Removed from the course immediately'],'Step 1 warning and clarification, Step 2 excluded from evaluation, Step 3 repeat the course.','in'],
+ ['S','After the welcome, which activity opens the 2-hour sample lesson?',['Try to rally as a group of 4','Self-rally groundstrokes','3-2-1 Blast-Off','Two Friendlies and Play'],'Players try a friendly group rally first, before any teaching: play comes first.','in'],
+ ['S','Which activity comes right before Servers vs Returners in the sample lesson?',['Third Shot Low','Serve and Deep Return','Two Friendlies with bonus points','Real points (rally scoring)'],'Order: ... Serve and Deep Return, Third Shot Low, Servers vs Returners, Real points, Wrap up.','in'],
+ ['S','Which activity comes right after 3-2-1 Blast-Off in the sample lesson?',['Friendly rally group attempt','Self-rally volleys','Two Friendlies and Play','Serve and Deep Return'],'Once players have some control and timing, they try the group friendly rally again.','in'],
+ mk('Q','"Used all players\' names" is evidence for which Quality Standard?','Caring Instructor',QS5,'Caring Instructor: positive and motivating, leads the group, uses names.','ev'),
+ mk('Q','"Maximized activity time, minimized downtime" is evidence for which Quality Standard?','Active Participation',QS5,'This one is a ♦ deal-breaker.','ev'),
+ mk('Q','"Adjusted degree of difficulty as needed" is evidence for which Quality Standard?','Appropriate Challenge',QS5,'Keep players in the Optimal Challenge Zone, about 75% success.','ev'),
+ mk('Q','"Promoted teamwork and working together" is evidence for which Quality Standard?','Making Friends',QS5,'Making Friends also includes rotations (♦) and a fun, inclusive atmosphere.','ev'),
+ mk('Q','"Focused on one skill at a time" is evidence for which Quality Standard?','Improvement',QS5,'Improvement also covers tactical context (♦), clear demos and regular feedback.','ev'),
+ mk('Q','"Maintained a safe and controlled environment at all times" is evidence for which Quality Standard?','Active Participation',QS5,'A ♦ deal-breaker under Active Participation.','ev'),
+ mk('F','A wet court after rain is which type of risk?','Environmental',RK,'Environmental risks relate to weather and its effects on the site.','pre'),
+ mk('F','A torn net or cracked court surface is which type of risk?','Equipment and facilities',RK,'Quality and operating condition of equipment and facilities.','pre'),
+ mk('F','Players standing too close together is which type of risk?','Human',RK,'Human risks include participants\' behaviour and the coach\'s management of spacing.','pre'),
+ mk('F','A coach who is not supervising the group is which type of risk?','Human',RK,'Human risks include the coach\'s training, supervision and decisions.','pre'),
+ mk('M','Learn to Rally mainly teaches which core tactic?','Consistency',['Consistency','Applying pressure','Handling pressure','Neutralize'],'Learn to Rally: consistency and timing.','hw'),
+].map((r,i)=>({id:'q'+i,t:'mc',cat:r[0],q:r[1],o:r[2],a:r[2][0],why:r[3],src:r[4]}));
+
+/* ---------- quiz engine ---------- */
+let stats=store.get('pb1-stats',{});
+let deck=[],pos=0,score=0,answered=false,filter='all',mode='mixed';
+const bar=document.getElementById('quizbar'),area=document.getElementById('quizArea');
+function renderBar(){bar.innerHTML=`<button class="btn ${filter==='all'&&mode==='mixed'?'on':''}" data-f="all" data-m="mixed" type="button">Mixed 15</button><button class="btn ${mode==='missed'?'on':''}" data-f="all" data-m="missed" type="button">Missed only</button>`+Object.entries(C).map(([k,v])=>`<button class="btn ${filter===k?'on':''}" data-f="${k}" data-m="topic" type="button">${esc(v)}</button>`).join('')}
+bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;mode=b.dataset.m;startQuiz()});
+function startQuiz(){let pool=B;
+ if(mode==='topic')pool=B.filter(q=>q.cat===filter);
+ if(mode==='missed')pool=B.filter(q=>stats[q.id]===0);
+ deck=shuffle(pool);if(mode==='mixed')deck=deck.slice(0,15);
+ pos=0;score=0;renderBar();renderQ()}
+const ball='<svg class="ballmark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#d8f03a" stroke="#9bb01a" stroke-width="2"/><g fill="#9bb01a"><circle cx="13" cy="13" r="2.4"/><circle cx="25" cy="11" r="2.4"/><circle cx="29" cy="22" r="2.4"/><circle cx="19" cy="21" r="2.4"/><circle cx="11" cy="25" r="2.4"/><circle cx="22" cy="31" r="2.4"/></g></svg>';
+function head(q){return `${ball}<div class="meta"><span class="tag">${esc(C[q.cat])}</span><span class="tag">Question ${pos+1} of ${deck.length}</span><span class="tag">Score ${score}</span></div><div class="qtext">${esc(q.q)}</div>`}
+function renderQ(){answered=false;
+ if(!deck.length){area.innerHTML=`<div class="qcard">${ball}<div class="qtext">${mode==='missed'?'No missed questions right now. Nice work.':'No questions here.'}</div><button class="btn pri" type="button" data-act="mixed">Start a mixed quiz</button></div>`;return}
+ if(pos>=deck.length){const pct=Math.round(score/deck.length*100);area.innerHTML=`<div class="qcard">${ball}<div class="score">${score}/${deck.length}</div><p class="qtext" style="margin-top:8px">${pct>=80?'Ready for the court.':pct>=60?'Close. Review the topics below.':'Worth another pass through the Study tab.'}</p><div class="nav"><button class="btn pri" type="button" data-act="again">Go again</button><button class="btn" type="button" data-act="missed">Practise missed questions</button></div></div>`;renderMast();return}
+ const q=deck[pos];let body='';
+ if(q.t==='mc')body=`<div class="opts">${shuffle(q.o).map(o=>`<button class="opt" type="button" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+ area.innerHTML=`<div class="qcard">${head(q)}${body}<div id="fb"></div></div>`}
+function feedback(ok,q){stats[q.id]=ok?1:0;store.set('pb1-stats',stats);if(ok)score++;answered=true;
+ document.getElementById('fb').innerHTML=`<div class="why"><div class="res ${ok?'ok':'no'}">${ok?'Correct':'Not quite'}</div>${esc(q.why)}<small>Source: ${esc(SRC[q.src])}</small></div><div class="nav"><span></span><button class="btn pri" type="button" data-act="next">${pos+1<deck.length?'Next question':'See results'}</button></div>`;
+ renderMast()}
+area.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=deck[pos];const act=b.dataset.act;
+ if(act==='next'){pos++;renderQ();return}
+ if(act==='again'||act==='mixed'){if(act==='mixed'){filter='all';mode='mixed'}startQuiz();return}
+ if(act==='missed'){filter='all';mode='missed';startQuiz();return}
+ if(answered)return;
+ if(b.classList.contains('opt')){const ok=b.dataset.o===q.a;area.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.o===q.a)x.classList.add('right')});if(!ok)b.classList.add('wrong');feedback(ok,q)}});
+function renderMast(){document.getElementById('mast').innerHTML=Object.entries(C).map(([k,v])=>{const qs=B.filter(q=>q.cat===k);const seen=qs.filter(q=>q.id in stats);const right=seen.filter(q=>stats[q.id]===1).length;const pct=Math.round(right/qs.length*100);return `<div class="mrow"><span>${esc(v)}</span><div class="mbar"><span style="width:${pct}%"></span></div><em>${right}/${qs.length}</em></div>`}).join('')}
+document.getElementById('resetStats').addEventListener('click',()=>{stats={};store.set('pb1-stats',stats);renderMast()});
+
+/* ---------- self-check ---------- */
+const EV=[
+ {n:'Teaching evaluation',groups:QS.map(q=>[q.n==='Optimal Challenge'?'Appropriate Challenge':q.n,q.ev])},
+ {n:'Professionalism',groups:[['Caring Instructor',[['Treated all participants with dignity and respect',1],['Actively engaged in course discussions and activities',1],['Received feedback in a positive and constructive manner',1],['Punctual during the course',1],['Professional demeanour and image',1],['Completed the in-course workbook thoughtfully',0]]]]},
+ {n:'Emergency Action Plan',groups:[['Caring Instructor',[['Lists emergency telephone numbers',1],['Location of a fully-stocked first aid kit',1],['Designated and briefed call person and charge person',1],['Directions to reach the activity site',1],['Location of medical profiles for each participant',1]]]]},
+ {n:'National Coaching Certification Program (NCCP) Make Ethical Decisions',groups:[['The Locker eLearning',[['Module completed',1]]]]}];
+const HOW={
+'Positive, supportive and motivating (voice tone and volume, smile, energy)':['Use a voice that carries to the whole group, smile, keep your energy up and praise effort often. The Caring Instructor is the key to the whole environment.','funbrella'],
+'Players changing partners (rotations)':['Plan partner changes into your activities, for example rotate partners after each game or round. Making Friends is built through rotations and team activities.','funbrella'],
+'Safe and controlled environment at all times':['Check the court before you start, keep the ball hopper and loose balls out of the playing area, space players so paddles can\'t touch, and stop play to clear stray balls.','safety'],
+'Maximized activity time, minimized downtime':['One ball per pair, short instructions and a quick demo, no lines. Players should be hitting within moments of your explanation.','play-practice-play'],
+'Included a way to measure success':['Give players a target they can count: returns past the cones, third shots under 1.5 paddle heights, a "yes" on timing in 3-2-1 Blast-Off, bonus points, or first team to seven.','on-court'],
+'Provided tactical context (activities improve point play)':['Link the skill to winning points, starting from what you saw in the first play: "Coming to the net steals time", "A deep return buys time to get to the net", "Keep the third shot low so they can\'t attack".','core-tactics'],
+'Treated all participants with dignity and respect':['Use names, include everyone, and speak respectfully to fellow candidates and the Course Facilitator.','pathway'],
+'Actively engaged in course discussions and activities':['Take part in every discussion and activity, as a player or as the instructor, with an energetic, athletic presence.','pathway'],
+'Received feedback in a positive and constructive manner':['Listen, thank the person, ask a clarifying question if needed, then try it in your next turn. Show an open attitude and desire to learn.','pathway'],
+'Punctual during the course':['Arrive early and meet every deadline for course modules and assignments, including the pre-course workbook.','pathway'],
+'Professional demeanour and image':['Come dressed and ready for the court, stay positive and focused, and model the coach you want players to see.','pathway'],
+'Lists emergency telephone numbers':['911 plus the venue\'s phone number and the facility contact. Keep the list with you at every session.','eap'],
+'Location of a fully-stocked first aid kit':['Say exactly where the kit is (for example, behind the front desk) and check that it is fully stocked.','eap'],
+'Designated and briefed call person and charge person':['Name both people before the session and brief them. The charge person takes control at the scene and stays with the injured player. The call person phones for help and meets the responders.','eap'],
+'Directions to reach the activity site':['Full street address, nearest main intersection, which entrance to use and where the court is inside, so the call person can read it to the dispatcher.','eap'],
+'Location of medical profiles for each participant':['State where each participant\'s medical information and emergency contacts are kept, and keep them with you at every session.','eap'],
+'Module completed':['Log in to The Locker, open the eLearning tab, find National Coaching Certification Program (NCCP) Make Ethical Decisions under multisport, and complete it before or after the course.','pathway']};
+const DBNOTE={'Teaching evaluation':'End of the course, or by video later.','Professionalism':'Watched the whole course. Not meeting it can mean a Repeat.','Emergency Action Plan':'Written in your in-course workbook.','National Coaching Certification Program (NCCP) Make Ethical Decisions':'eLearning in The Locker, done before or after the course.'};
+document.getElementById('dbList').innerHTML=EV.map(e=>{const items=e.groups.flatMap(([gn,it])=>it.filter(x=>x[1]).map(x=>[x[0],gn]));return `<div class="card"><h3><span>${esc(e.n)}</span><span class="n">${items.length}</span></h3><p>${esc(DBNOTE[e.n]||'')}</p><ul>${items.map(([t,g])=>`<li><details><summary>${esc(t)}</summary>${HOW[t]?`<div class="how">${esc(HOW[t][0])}<br><a href="#${HOW[t][1]}">See it in Study ↓</a></div>`:''}</details>${e.groups.length>1?`<small>${esc(g)}</small>`:''}</li>`).join('')}</ul></div>`}).join('');
+let ticks=store.get('pb1-ev',{});
+function renderEV(){document.getElementById('ev').innerHTML=EV.map((e,ei)=>{let all=true;const g=e.groups.map(([gn,items],gi)=>`<h4>${esc(gn)}</h4>`+items.map(([t,d],ii)=>{const id=`ev-${ei}-${gi}-${ii}`;const on=!!ticks[id];if(d&&!on)all=false;return `<label for="${id}"><input type="checkbox" id="${id}" ${on?'checked':''}><span>${d?'<span class="dia">♦ </span>':''}${esc(t)}</span></label>`}).join('')).join('');
+ return `<div class="card"><div class="evh"><h3>${esc(e.n)}</h3><span class="verdict ${all?'met':'inc'}">${all?'Met standard':'Incomplete'}</span></div>${g}</div>`}).join('')}
+document.getElementById('ev').addEventListener('change',e=>{if(e.target.id){ticks[e.target.id]=e.target.checked;store.set('pb1-ev',ticks);renderEV();document.getElementById(e.target.id)?.focus()}});
+document.getElementById('resetEv').addEventListener('click',()=>{ticks={};store.set('pb1-ev',ticks);renderEV()});
+
+/* ---------- routing ---------- */
+const views=['study','quiz','self-check'];
+function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'study';
+ views.forEach(x=>document.getElementById('v-'+x).hidden=x!==v);
+ document.querySelectorAll('.tabs a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(v==='study')drawCourt()}
+window.addEventListener('hashchange',route);
+
+pickLesson('svr');pickTL(10);pickQS(0);renderEV();renderMast();startQuiz();route();
+}
+</script>
+</body>
+</html>
